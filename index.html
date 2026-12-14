@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session System Pro — Automated Session Designer</title>
+<meta name="description" content="Session System Pro: spin wheels, design 15-minute video sessions, track pools, tags, and intensity. Fully offline, single-file app.">
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-card: #12182b;
+    --bg-elev: #1a2238;
+    --text: #e8eefc;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --purple: #a855f7;
+    --orange: #fb923c;
+    --green: #34d399;
+    --border: #243049;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11,16,32,0.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--cyan); }
+  nav a {
+    margin-left: 18px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .hero {
+    padding: 72px 24px 48px;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.15rem;
+    margin-bottom: 28px;
+  }
+  .cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--cyan);
+    color: #042f2e;
+  }
+  .btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    max-width: 1000px;
+    margin: 20px auto 60px;
+    padding: 0 20px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+  .card p { color: var(--muted); font-size: 0.9rem; }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+    background: var(--bg-elev);
+    color: var(--cyan);
+  }
+  .section {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+  }
+  .section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+  .section ul {
+    list-style: none;
+    color: var(--muted);
+  }
+  .section li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+  }
+  .section li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+  }
+  footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    header { padding: 14px 16px; }
+    nav a { margin-left: 12px; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Session <span>System</span> Pro</div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="app.html">Open App</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Spin. Design. <em>Run sessions.</em></h1>
+  <p>Automated Session System Pro — wheels, 15-minute video plans, intensity curves, person tags, and strict no-repeat rotation. One HTML file. Works offline.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="app.html">Open the App</a>
+    <a class="btn btn-ghost" href="#features">See features</a>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="card">
+    <div class="badge">Wheels</div>
+    <h3>Five spinning wheels</h3>
+    <p>Person, tights, clothes, location, and position. Simple mode or full complex session with levels, BPM, and cooldowns.</p>
+  </div>
+  <div class="card">
+    <div class="badge">Video</div>
+    <h3>15-min video designer</h3>
+    <p>Styles from romantic to hardcore. Per-stage BPM, cast split across scenes, quick position changes, and templates you can save.</p>
+  </div>
+  <div class="card">
+    <div class="badge">Pools</div>
+    <h3>Your pools, your rules</h3>
+    <p>Manage people, clothes, tights, positions, and locations. Pin favorites, set weights, exclude, or blacklist pairs.</p>
+  </div>
+  <div class="card">
+    <div class="badge">Tags</div>
+    <h3>Person tags & filters</h3>
+    <p>Cute, hard, first-time, outdoor-ok, soft, dominant, group-ok. Filter spins by tag. Assign tags right on each card.</p>
+  </div>
+  <div class="card">
+    <div class="badge">Rotation</div>
+    <h3>No repeats until full round</h3>
+    <p>Once someone appears, they stay out until everyone else has been used. Pool refreshes automatically or on new session.</p>
+  </div>
+  <div class="card">
+    <div class="badge">Session</div>
+    <h3>Intensity & soft end</h3>
+    <p>Lock mild / moderate / hard positions. Soft end eases the last stage. Keep-awake, haptics, and swipe-to-skip on phone.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <h2>How it works</h2>
+  <ul>
+    <li>Open the app and spin the wheels in Simple mode, or start a full session.</li>
+    <li>Manage your pools — people, outfits, locations, positions — and set tags or weights.</li>
+    <li>Build a 15-minute video plan: pick a style, customize cast and BPM, then run it as a session.</li>
+    <li>Use Same room / new act, outfit sets, templates, cue sheets, and macros for faster workflows.</li>
+    <li>Everything stays in your browser (localStorage). No account, no server.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Quick start</h2>
+  <ul>
+    <li><strong>Open the App</strong> — full system loads instantly.</li>
+    <li><strong>Manage Pool</strong> — reset any tab to defaults or edit tags.</li>
+    <li><strong>Simple spin</strong> — one click for a random combo with no repeats.</li>
+    <li><strong>Video Plan</strong> — design a 15-min script, then Run as Session.</li>
+  </ul>
+  <p style="margin-top:18px;">
+    <a class="btn btn-primary" href="app.html">Launch Session System Pro</a>
+  </p>
+</section>
+
+<footer>
+  Session System Pro v5.2 · Single-file HTML · Works offline · Your data stays on your device
+</footer>
+</body>
+</html>
